@@ -2,7 +2,7 @@
   "repository": "https://github.com/vbfelix/ghost-writer.git",
   "branch": "main",
   "directory": "conteudo/blog",
-  "commit": "8de2f76c5c71cd0931b694df6719d1df6bdb9ca7",
+  "commit": "5b466b724a30eeaf561d685e5e67571904f55f90",
   "files": {
     "2026-09-17_glossario-para-repositorios-de-agentes-de-ia.md": {
       "source": "b88802c73c5e8ae9258b9988bedcab911679f0896a627cbd3df562adac9cf612",
@@ -148,6 +148,11 @@
       "source": "5f7a1b254addcc0be7986cb41c83fafec2af2b76d43ce0e65e0207c66162b388",
       "rendered": "79ccf23856d98eb50c799f6a84c71f4b8533d8342e58665b7c6ad5d1fb264626",
       "target": "posts/0053-gestor-e-high-ic-na-era-da-ia/index.qmd"
+    },
+    "2026-12-08_odds-ratio.md": {
+      "source": "9109136dabcda3f6dd12629121da97bfb24951e74d660c84ea0ad1486ebfdda8",
+      "rendered": "43d944e759dda8c11affca7d1995eb4681cd4bad576b8556584ea322c65e8cc4",
+      "target": "posts/0054-odds-ratio/index.qmd"
     }
   }
 }

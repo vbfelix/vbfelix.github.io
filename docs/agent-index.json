@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "sourceRevision": "0abe1ac140027375757a37544fc1276920d709fda809821c8261307b2155b79e",
+  "sourceRevision": "ae5f3b25a3e51e75175036310f6f4414c777c828ea30196e5c2bdc9d2d7cc461",
   "items": [
     {
       "title": "An intro to: Chi-square Test",
@@ -588,6 +588,17 @@
       "url": "https://vbfelix.github.io/posts/0053-gestor-e-high-ic-na-era-da-ia/index.html",
       "markdownUrl": "https://vbfelix.github.io/posts/0053-gestor-e-high-ic-na-era-da-ia/index.html.md",
       "revision": "79ccf23856d98eb50c799f6a84c71f4b8533d8342e58665b7c6ad5d1fb264626"
+    },
+    {
+      "title": "O que todo cliente que cancelou tem em comum pode não explicar o churn",
+      "type": "post",
+      "language": "pt-BR",
+      "topics": [
+        "Estatística"
+      ],
+      "url": "https://vbfelix.github.io/posts/0054-odds-ratio/index.html",
+      "markdownUrl": "https://vbfelix.github.io/posts/0054-odds-ratio/index.html.md",
+      "revision": "43d944e759dda8c11affca7d1995eb4681cd4bad576b8556584ea322c65e8cc4"
     },
     {
       "title": "UX com produtos físicos, o puro suco da estatística",
