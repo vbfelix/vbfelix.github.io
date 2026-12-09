@@ -13,20 +13,23 @@
 }
 :root {
   /* Source of truth: DESIGN.md. CSS aliases keep Quarto overrides readable. */
-  --paper:#173f35;
-  --ink:#f2efe0;
-  --muted:#c0cec0;
+  --paper:#16261d;
+  --ink:#eef2ec;
+  --muted:#9eb0a5;
   --line:#648477;
   --blue:#b8d9df;
-  --rust:#efd58e;
-  --wash:#204a3e;
+  --rust:#e6d47a;
+  --wash:#111e17;
+  --line-soft:rgba(238,242,236,.16);
+  --panel:rgba(17,30,23,.72);
   --mono:Consolas,"Courier New",monospace;
   --serif:Georgia,"Times New Roman",serif;
-  --surface-deep:#12372e;
+  --surface-deep:#0d1812;
   --selection:#46685b;
   --figure-paper:#f4f1e9;
   --measure-read:900px;
-  --measure-wide:1200px;
+  --measure-line:72ch;
+  --measure-wide:1120px;
   --pad-inline:clamp(1rem,2vw,2rem);
   --space-xs:.45rem;
   --space-sm:.7rem;
@@ -60,18 +63,28 @@
 html {
   scroll-behavior:smooth;
   scroll-padding-top:6rem}
-/* Fine chalk dust, deliberately subtle so the prose stays sharp. */
+/* The board's light stays fixed to the screen: on a long page a scrolling gradient stretched and
+   the dust tile showed its seams. Dust is the fixed ::after layer, under the formulas in ::before. */
 body {
   position:relative;
   isolation:isolate;
   background-color:var(--paper);
   background-image:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='dust'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.72' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath fill='%23fff' opacity='.045' filter='url(%23dust)' d='M0 0h240v240H0z'/%3E%3C/svg%3E"),
     radial-gradient(ellipse at 18% 12%, rgba(237,240,213,.045), transparent 52%),
     radial-gradient(ellipse at 75% 48%, rgba(7,27,20,.17), transparent 60%);
+  background-attachment:fixed;
   color:var(--ink);
   font-size:1rem;
   line-height:1.7}
+/* Fine chalk dust, deliberately subtle so the prose stays sharp. */
+body::after {
+  content:"";
+  position:fixed;
+  inset:0;
+  z-index:-2;
+  pointer-events:none;
+  opacity:.045;
+  background:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E") repeat}
 a {
   color:var(--blue);
   text-underline-offset:4px;
@@ -96,7 +109,7 @@ img,svg {
 
 .nav-footer {
   padding:var(--space-lg) var(--pad-inline);
-  background:var(--surface-deep);
+  background:var(--wash);
   border-top:1px solid var(--line);
   color:var(--muted);
   font-size:.8rem}
@@ -141,9 +154,26 @@ body.writing-page main.content {
   justify-self:center;
   padding:1.5rem var(--pad-inline) var(--space-xl);
 }
-/* The archive is a reading list, so it keeps the reading measure. */
-body.writing-page main.content {
-  max-width:var(--measure-read)}
+/* The archive shares the catalog width; each entry keeps a line measure inside the panel. */
+/* A solid panel keeps the chalk formulas from crossing behind the titles. */
+.archive-list {
+  background-color:var(--panel);
+  border:1px solid var(--line-soft);
+  border-radius:6px;
+  padding:1.5rem 2rem;
+  /* Approved by the author on 09/12/2026 as the one blur on the site, see DESIGN.md. */
+  backdrop-filter:blur(2px)}
+.archive-list > .archive-month:first-of-type { margin-top:0; }
+.archive-entry { max-width:var(--measure-line); }
+.archive-entry h3 a {
+  color:var(--ink);
+  text-decoration:none}
+.archive-entry h3 a:hover,
+.archive-entry h3 a:focus-visible {
+  color:var(--rust);
+  text-decoration:underline;
+  text-underline-offset:4px;
+  text-decoration-thickness:1px}
 .about-hero__eyebrow {
   margin:0 0 .35rem;
   color:var(--muted);
@@ -218,7 +248,7 @@ body.writing-page main.content {
   letter-spacing:.08em;
   vertical-align:middle;
 }
-.archive-filters { display:flex; flex-wrap:wrap; gap:.5rem; margin:1.5rem 0 2rem; }
+.archive-filters { display:flex; flex-wrap:wrap; gap:.5rem; width:100%; margin:0 0 1.5rem; }
 .archive-filters select,.archive-filters input {
   border:1px solid var(--line);
   border-radius:0;
@@ -261,11 +291,32 @@ body::before {
   pointer-events: none;
   background: url("images/chalk-distributions.svg") center top / 100% auto repeat-y;
 }
-.site-breadcrumbs { margin: .75rem 0 2rem; font: .8rem/1.6 var(--mono); }
+/* Internal pages read breadcrumb, title, subtitle; the filter puts the trail inside the title block. */
+#title-block-header {
+  margin-bottom:var(--space-lg);
+  border-bottom:1px solid var(--line-soft)}
+#title-block-header:not(:has(.quarto-title-banner)) { padding-block:2.5rem 1.75rem; }
+#title-block-header .subtitle,
+#title-block-header .description {
+  max-width:65ch;
+  margin-bottom:0;
+  color:var(--muted)}
+.site-breadcrumbs {
+  margin:0 0 .75rem;
+  color:var(--muted);
+  font:.78rem/1.6 var(--mono);
+  letter-spacing:.08em;
+  text-transform:uppercase}
+main.content > .site-breadcrumbs { margin:.75rem 0 2rem; }
 .site-breadcrumbs ol { display:flex; flex-wrap:wrap; gap:.45rem .65rem; list-style:none; padding:0; margin:0; }
 .site-breadcrumbs li { display:inline; color:var(--muted); overflow-wrap:anywhere; }
 .site-breadcrumbs li + li::before { content:"/"; margin-right:.65rem; opacity:.65; }
-.site-breadcrumbs a { color:var(--ink); text-underline-offset:.2em; }
+.site-breadcrumbs a {
+  color:var(--muted);
+  text-decoration:none;
+  border-bottom:1px solid transparent;
+  transition:color .2s ease,border-color .2s ease}
+.site-breadcrumbs a:hover { color:var(--rust); border-bottom-color:var(--rust); }
 .site-breadcrumbs a:focus-visible { --focus:var(--blue); outline-offset:4px; }
 .experience-link,.utility-link { display:inline-block; margin-top:.7rem; padding:.65rem 1rem; border:1px solid var(--line); color:var(--ink); text-decoration:none; font:.8rem/1.5 var(--mono); }
 .experience-link:hover,.utility-link:hover { background:var(--wash); border-color:var(--ink); }
@@ -348,6 +399,7 @@ body::before {
   .about-projects { grid-template-columns:1fr; }
   .about-principle { grid-template-columns:1fr; gap:var(--space-sm); }
   .archive-entry { grid-template-columns:1fr; gap:.4rem; }
+  .archive-list { padding:1rem; }
   .archive-filters label:has(input) { flex:1 1 100%; }
   .archive-filters input { min-width:0; width:100%; }
   .nav-footer { display:block; }

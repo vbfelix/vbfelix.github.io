@@ -80,12 +80,14 @@ def render(posts, limit=None, heading=2):
     """Render the full archive grouped by month, or a flat list of the `limit` newest posts."""
     ordered = sorted(posts, reverse=True)
     if limit is None:
-        rows = []
+        # One panel holds the filters and every month, so the chalk behind it does not cross the text.
+        rows = ['<div class="archive-list">']
         for month, group in groupby(ordered, key=lambda post: post[0][:7]):
             year, number = month.split('-')
             rows.append(f'<section class="archive-month"><h{heading}>{MONTHS[int(number) - 1]} de {year}</h{heading}>')
             rows.extend(entry(post, heading + 1) for post in group)
             rows.append('</section>')
+        rows.append('</div>')
     else:
         rows = [entry(post, heading) for post in ordered[:limit]]
     return ('Estatística, matemática e engenharia de dados. Textos do acervo, preservados no idioma original.\n\n'

@@ -1,18 +1,20 @@
 /*-- scss:defaults --*/
-$body-bg: #173F35;
-$body-color: #F2EFE0;
+// Lousa "Caderno estatístico" (DESIGN.md). Os valores são literais porque
+// scripts/test_design.py compara cada um com a paleta do DESIGN.md.
+$body-bg: #16261D;
+$body-color: #EEF2EC;
 $primary: #B8D9DF;
 $link-color: #B8D9DF;
-$link-hover-color: #EFD58E;
+$link-hover-color: #E6D47A;
 $font-family-sans-serif: "Segoe UI", Arial, sans-serif;
 $headings-font-family: Georgia, "Times New Roman", serif;
 $headings-font-weight: 400;
-$headings-color: #F2EFE0;
-$navbar-bg: #173F35;
-$navbar-fg: #F2EFE0;
-$navbar-hl: #EFD58E;
+$headings-color: #EEF2EC;
+$navbar-bg: #111E17;
+$navbar-fg: #EEF2EC;
+$navbar-hl: #E6D47A;
 $border-color: #648477;
-$code-bg: #12372E;
+$code-bg: #0D1812;
 $code-color: #B8D9DF;
 // Blocos de codigo em fundo preto: o realce de sintaxe do Quarto e o tema
 // escuro, de texto quase branco, e o padrao cinza-claro do div.sourceCode

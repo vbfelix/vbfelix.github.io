@@ -58,7 +58,14 @@ function Pandoc(doc)
     .. '<ol><li><a href="/index.html">Início</a></li>'
     .. (parent and '<li><a href="' .. parent.href .. '">' .. parent.label .. '</a></li>' or '')
     .. '<li aria-current="page">' .. escape(title) .. '</li></ol></nav>'
-  doc.blocks:insert(1, pandoc.RawBlock('html', breadcrumb))
+  -- With a visible title block, the trail is its first line (see _partials/title-block.html), so
+  -- every page reads breadcrumb, title, subtitle. Pages without one keep it at the top of the text.
+  local style = pandoc.utils.stringify(doc.meta['title-block-style'] or '')
+  if pandoc.utils.stringify(doc.meta.title or '') ~= '' and style ~= 'none' then
+    doc.meta['site-breadcrumbs'] = pandoc.MetaBlocks({ pandoc.RawBlock('html', breadcrumb) })
+  else
+    doc.blocks:insert(1, pandoc.RawBlock('html', breadcrumb))
+  end
   if parent then
     local ending = '<nav class="article-end" aria-label="Continuar lendo">'
       .. (parent.label == 'Blog' and tags() or '')

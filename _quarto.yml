@@ -79,6 +79,11 @@ format:
       - scripts/filters/records.lua
     theme: custom_theme.scss
     css: styles.css
+    template-partials:
+      - _partials/title-block.html
+      # Unchanged copies of Quarto 1.5.57: the title block above includes them by name.
+      - _partials/title-metadata.html
+      - _partials/_title-meta-author.html
     include-before-body: _includes/skip-link.html
     toc: true
     lang: pt
