@@ -80,7 +80,7 @@ Títulos usam a serif editorial, com peso normal e leve compressão de letras. O
 
 ## Layout
 
-Em páginas de leitura, a coluna de conteúdo tem no máximo 900px. Home, Portfólio e Blog usam a mesma largura útil de 1120px; no Blog, cada entrada do arquivo fica limitada a 72 caracteres por linha. Use a escala de espaçamento e separadores de uma linha para formar ritmo, em vez de caixas empilhadas. Em telas estreitas, uma coluna é a regra para blocos editoriais e para a apresentação pessoal.
+Em páginas de leitura, a coluna de conteúdo tem no máximo 900px. Todas as páginas usam a mesma largura útil de 1120px, alinhada à esquerda pela mesma linha: nos artigos ela se divide entre a coluna de texto e o sumário lateral de 240px; no Blog, cada entrada do arquivo fica limitada a 72 caracteres por linha. Use a escala de espaçamento e separadores de uma linha para formar ritmo, em vez de caixas empilhadas. Em telas estreitas, uma coluna é a regra para blocos editoriais e para a apresentação pessoal.
 
 ## Elevation & Depth
 

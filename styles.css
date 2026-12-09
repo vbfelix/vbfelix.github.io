@@ -29,6 +29,7 @@
   --figure-paper:#f4f1e9;
   --measure-read:900px;
   --measure-line:72ch;
+  --toc-width:240px;
   --measure-wide:1120px;
   --pad-inline:clamp(1rem,2vw,2rem);
   --space-xs:.45rem;
@@ -116,6 +117,13 @@ img,svg {
 .nav-footer a {
   color:var(--ink)}
 
+/* Every page shares the catalog width: page-start to page-end is --measure-wide (1120px). Articles
+   split it into the text column and the table of contents. Quarto's own grid caps the text near 850px
+   and centres it on a wider page; on narrow screens the grid becomes one column. */
+body .page-columns {
+  grid-template-columns:[screen-start] 1.5em [screen-start-inset] 1fr [page-start page-start-inset body-start-outset body-start body-content-start] minmax(0,calc(var(--measure-wide) - var(--toc-width) - 3rem)) [body-content-end] 3rem [body-end body-end-outset] minmax(0,var(--toc-width)) [page-end-inset page-end] 1fr [screen-end-inset] 1.5em [screen-end]}
+/* The grid gutters already pad the text, so it lines up with the banner title above it. */
+body .page-columns main.content { padding-inline:0; }
 main.content {
   max-width:var(--measure-read);
   padding:var(--space-xl) 1.25rem 5rem;
@@ -152,7 +160,8 @@ body.writing-page main.content {
   width:100%;
   max-width:var(--measure-wide);
   justify-self:center;
-  padding:1.5rem var(--pad-inline) var(--space-xl);
+  /* No side padding: text starts on the same line as in articles. */
+  padding:1.5rem 0 var(--space-xl);
 }
 /* The archive shares the catalog width; each entry keeps a line measure inside the panel. */
 /* A solid panel keeps the chalk formulas from crossing behind the titles. */
@@ -360,6 +369,7 @@ main.content > .site-breadcrumbs { margin:.75rem 0 2rem; }
 .about-recent-writing .archive-entry { max-width:850px; }
 /* Breakpoints follow Bootstrap's, so the hero stacks when the navbar collapses. */
 @media(max-width:991.98px) {
+  body .page-columns { grid-template-columns:[screen-start] 1rem [screen-start-inset page-start page-start-inset body-start-outset body-start body-content-start] minmax(0,1fr) [body-content-end body-end body-end-outset page-end-inset page-end] 1rem [screen-end-inset screen-end]; }
   .about-hero { grid-template-columns:1fr; gap:1rem; }
   .about-hero__portrait { max-width:560px; }
   .about-hero__copy h1 { font-size:clamp(2.1rem,9vw,3rem); }
