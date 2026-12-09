@@ -61,7 +61,7 @@ class Tokens(unittest.TestCase):
 
     def test_theme_colors_are_the_ones_in_the_design_file(self):
         pairs = {'$body-bg': 'primary', '$body-color': 'text', '$link-color': 'link', '$link-hover-color': 'accent',
-                 '$border-color': 'line', '$navbar-bg': 'primary', '$navbar-fg': 'text', '$navbar-hl': 'accent'}
+                 '$border-color': 'line', '$navbar-bg': 'surface', '$navbar-fg': 'text', '$navbar-hl': 'accent'}
         for variable, name in pairs.items():
             with self.subTest(variable=variable):
                 value = re.search(re.escape(variable) + r':\s*(#[0-9A-Fa-f]{6})', THEME).group(1)
@@ -75,9 +75,9 @@ class Tokens(unittest.TestCase):
 
     def test_reading_and_catalog_widths_follow_the_design_file(self):
         self.assertEqual(self.tokens['--measure-read'].strip(), '900px')
-        self.assertEqual(self.tokens['--measure-wide'].strip(), '1200px')
+        self.assertEqual(self.tokens['--measure-wide'].strip(), '1120px')
         self.assertIn('900px', DESIGN)
-        self.assertIn('1200px', DESIGN)
+        self.assertIn('1120px', DESIGN)
 
     def test_every_variable_used_is_defined(self):
         used = set(re.findall(r'var\((--[\w-]+)', CSS))
@@ -195,10 +195,12 @@ class Layout(unittest.TestCase):
     def test_content_widths_use_the_tokens(self):
         reading = next(body for selector, body in rules() if selector == 'main.content')
         self.assertIn('max-width:var(--measure-read)', reading)
-        archive = next(body for selector, body in rules() if selector == 'body.writing-page main.content')
-        self.assertIn('max-width:var(--measure-read)', archive)
+        # Home, Portfolio and Blog share the catalog width; the archive limits each entry instead.
         wide = next(body for selector, body in rules() if 'body.portfolio-page main.content' in selector)
         self.assertIn('max-width:var(--measure-wide)', wide)
+        wide_pages = next(selector for selector, body in rules() if 'body.portfolio-page main.content' in selector)
+        self.assertIn('body.writing-page main.content', wide_pages)
+        self.assertIn('body.about-page main.content', wide_pages)
 
     def test_no_layout_width_is_fixed_in_pixels(self):
         allowed = {'.about-hero__portrait', '.company-logo'}
@@ -230,7 +232,10 @@ class Identity(unittest.TestCase):
         self.assertTrue(all(radius <= 6 for radius in radii), radii)
 
     def test_no_blur_or_glass_effects(self):
-        self.assertNotIn('backdrop-filter', CSS)
+        # The archive panel's 2px blur is the one exception the author approved on 09/12/2026.
+        blurred = [selector for selector, body in rules() if 'backdrop-filter' in body]
+        self.assertEqual(blurred, ['.archive-list'])
+        self.assertIn('backdrop-filter:blur(2px)', next(body for selector, body in rules() if selector == '.archive-list'))
         self.assertEqual(re.findall(r'(?<!-)filter\s*:\s*blur', CSS), [])
 
     def test_cover_images_are_not_cropped(self):
