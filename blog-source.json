@@ -2,7 +2,7 @@
   "repository": "https://github.com/vbfelix/ghost-writer.git",
   "branch": "main",
   "directory": "conteudo/blog",
-  "commit": "42f839717c1909b44125db780037ebcbb2f0f0d1",
+  "commit": "768776817ee542470835108297fa6cd2e9784509",
   "files": {
     "2026-09-17_glossario-para-repositorios-de-agentes-de-ia.md": {
       "source": "b88802c73c5e8ae9258b9988bedcab911679f0896a627cbd3df562adac9cf612",
@@ -155,8 +155,8 @@
       "target": "posts/0054-odds-ratio/index.qmd"
     },
     "2026-12-11_desligar-e-contratar.md": {
-      "source": "a9c97a78929df9900d9c58ddda01f33252d3682d7b2ef124d5710578618db1a5",
-      "rendered": "3cde08fece28d9c4325ac0c0e78d011f1ad2e1e0654911bd75ce7e48ec826b16",
+      "source": "cd4cd03a233cd14479dd52e5653935f5832bcc6fd6559e036868bfbbe35cb410",
+      "rendered": "d6df068f46ebad1ffb7b74569351a1da92dd84173ee590657575ab41af536394",
       "target": "posts/0055-desligar-e-contratar/index.qmd"
     }
   }

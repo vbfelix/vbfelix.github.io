@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "sourceRevision": "084d41cd997cc658d617f90a7452e95fcf5d62d40b954ab9a4db05d63fc50877",
+  "sourceRevision": "bf412023cced2e90530cc9e23ebbc117694bcae40e54dea054660593a37061c0",
   "items": [
     {
       "title": "An intro to: Chi-square Test",
@@ -609,7 +609,7 @@
       ],
       "url": "https://vbfelix.github.io/posts/0055-desligar-e-contratar/index.html",
       "markdownUrl": "https://vbfelix.github.io/posts/0055-desligar-e-contratar/index.html.md",
-      "revision": "3cde08fece28d9c4325ac0c0e78d011f1ad2e1e0654911bd75ce7e48ec826b16"
+      "revision": "d6df068f46ebad1ffb7b74569351a1da92dd84173ee590657575ab41af536394"
     },
     {
       "title": "UX com produtos físicos, o puro suco da estatística",
