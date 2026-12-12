@@ -3,6 +3,7 @@ Estatística, matemática e engenharia de dados. Textos do acervo, preservados n
 ```{=html}
 <div class="archive-list">
 <section class="archive-month"><h2>Dezembro de 2026</h2>
+<article class="archive-entry" data-language="pt" data-categories="Outro"><time datetime="2026-12-11">2026-12-11</time><div><h3><span class="post-language" role="img" aria-label="Em português">PT</span><a href="/posts/0055-desligar-e-contratar/index.html">Desligar é desagradável. Contratar é difícil.</a></h3><p class="post-tags"><a class="post-tag" href="/writing.html?tema=Outro" data-category="Outro">#Outro</a></p></div></article>
 <article class="archive-entry" data-language="pt" data-categories="Estatística"><time datetime="2026-12-08">2026-12-08</time><div><h3><span class="post-language" role="img" aria-label="Em português">PT</span><a href="/posts/0054-odds-ratio/index.html">O que todo cliente que cancelou tem em comum pode não explicar o churn</a></h3><p class="post-tags"><a class="post-tag" href="/writing.html?tema=Estat%C3%ADstica" data-category="Estatística">#Estatística</a></p></div></article>
 </section>
 <section class="archive-month"><h2>Novembro de 2026</h2>

@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "sourceRevision": "ae5f3b25a3e51e75175036310f6f4414c777c828ea30196e5c2bdc9d2d7cc461",
+  "sourceRevision": "084d41cd997cc658d617f90a7452e95fcf5d62d40b954ab9a4db05d63fc50877",
   "items": [
     {
       "title": "An intro to: Chi-square Test",
@@ -599,6 +599,17 @@
       "url": "https://vbfelix.github.io/posts/0054-odds-ratio/index.html",
       "markdownUrl": "https://vbfelix.github.io/posts/0054-odds-ratio/index.html.md",
       "revision": "43d944e759dda8c11affca7d1995eb4681cd4bad576b8556584ea322c65e8cc4"
+    },
+    {
+      "title": "Desligar é desagradável. Contratar é difícil.",
+      "type": "post",
+      "language": "pt-BR",
+      "topics": [
+        "Outro"
+      ],
+      "url": "https://vbfelix.github.io/posts/0055-desligar-e-contratar/index.html",
+      "markdownUrl": "https://vbfelix.github.io/posts/0055-desligar-e-contratar/index.html.md",
+      "revision": "3cde08fece28d9c4325ac0c0e78d011f1ad2e1e0654911bd75ce7e48ec826b16"
     },
     {
       "title": "UX com produtos físicos, o puro suco da estatística",
