@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "sourceRevision": "b9897600d045de24186841b42ca479469db007abe2070cebc3e257225148f716",
+  "sourceRevision": "f2321ce3ddb1487e30fb5d778160fd5835fa2fb971de47415ee44d52c0aa80a7",
   "items": [
     {
       "title": "An intro to: Chi-square Test",
@@ -622,6 +622,17 @@
       "url": "https://vbfelix.github.io/posts/0056-novo-profissional-na-era-da-ia/index.html",
       "markdownUrl": "https://vbfelix.github.io/posts/0056-novo-profissional-na-era-da-ia/index.html.md",
       "revision": "f0d62b94f23896b2ca36f0a47b1775a26b3a5a885f4cec32cf0829913e8242d0"
+    },
+    {
+      "title": "Antes de medir o agente, decida o que é acertar.",
+      "type": "post",
+      "language": "pt-BR",
+      "topics": [
+        "IA"
+      ],
+      "url": "https://vbfelix.github.io/posts/0057-metodologia-de-evals/index.html",
+      "markdownUrl": "https://vbfelix.github.io/posts/0057-metodologia-de-evals/index.html.md",
+      "revision": "a4651224b562c2aaac8e6397faf2fcc3528ca07de4a63fa9ab8a2732513752b1"
     },
     {
       "title": "UX com produtos físicos, o puro suco da estatística",

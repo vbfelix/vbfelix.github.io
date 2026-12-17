@@ -2,7 +2,7 @@
   "repository": "https://github.com/vbfelix/ghost-writer.git",
   "branch": "main",
   "directory": "conteudo/blog",
-  "commit": "ecb0f18620db3944d43141d532cc5f564c74f13d",
+  "commit": "b25de2784314ebb19307c7507966ab25bbc763ee",
   "files": {
     "2026-09-17_glossario-para-repositorios-de-agentes-de-ia.md": {
       "source": "b88802c73c5e8ae9258b9988bedcab911679f0896a627cbd3df562adac9cf612",
@@ -158,6 +158,11 @@
       "source": "7cd3b6aad90b05fd4981aa57f21ab28b42f00295b89b451d553b663e0fc9b710",
       "rendered": "f2e01cbac728d28a8c9c493ad17ed9f02b986e2a717b604a19c3c855c702faba",
       "target": "posts/0055-desligar-e-contratar/index.qmd"
+    },
+    "2026-12-17_metodologia-de-evals.md": {
+      "source": "e6bffabf6a9f4cc7545e6a7959ac2c25d34ce947c0aa6c09b51e0a9c9f630529",
+      "rendered": "a4651224b562c2aaac8e6397faf2fcc3528ca07de4a63fa9ab8a2732513752b1",
+      "target": "posts/0057-metodologia-de-evals/index.qmd"
     },
     "2026-12-17_novo-profissional-na-era-da-ia.md": {
       "source": "4c6ff216046436c7ef8428907b3a2cff5c9f157461260045032cf66c0f49f857",
