@@ -2,7 +2,7 @@
   "repository": "https://github.com/vbfelix/ghost-writer.git",
   "branch": "main",
   "directory": "conteudo/blog",
-  "commit": "5a0f658ac8d9ef7818a31df8bd147c8b44be8b24",
+  "commit": "1c6a8693ef1e83907e3c37ffecc8978c0a873532",
   "files": {
     "2026-09-17_glossario-para-repositorios-de-agentes-de-ia.md": {
       "source": "b88802c73c5e8ae9258b9988bedcab911679f0896a627cbd3df562adac9cf612",
@@ -158,6 +158,14 @@
       "source": "7cd3b6aad90b05fd4981aa57f21ab28b42f00295b89b451d553b663e0fc9b710",
       "rendered": "f2e01cbac728d28a8c9c493ad17ed9f02b986e2a717b604a19c3c855c702faba",
       "target": "posts/0055-desligar-e-contratar/index.qmd"
+    },
+    "2026-12-17_novo-profissional-na-era-da-ia.md": {
+      "source": "c3139795b72f2b6d756c5e90a6951c62fc1e30b361e1b7598be7a942ff0fc271",
+      "rendered": "a28766b117cee702af80808d4a72edd3aacec3f4f630c7b4c1cb6a9f9a028374",
+      "target": "posts/0056-novo-profissional-na-era-da-ia/index.qmd",
+      "assets": {
+        "fig-quadrante.svg": "0da9e674eb596a873282e313ff64464ed48e2d7dfc6a64ed909409f34b02a782"
+      }
     }
   }
 }

@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "sourceRevision": "b1f2f9373568de56dbe080e014e9e188d1cf12439cddd8d20cf29dd49f78ffc3",
+  "sourceRevision": "3f565242a7e77688e6709e316f6b6620bbff6df70c5aa032827462573d78f279",
   "items": [
     {
       "title": "An intro to: Chi-square Test",
@@ -610,6 +610,18 @@
       "url": "https://vbfelix.github.io/posts/0055-desligar-e-contratar/index.html",
       "markdownUrl": "https://vbfelix.github.io/posts/0055-desligar-e-contratar/index.html.md",
       "revision": "f2e01cbac728d28a8c9c493ad17ed9f02b986e2a717b604a19c3c855c702faba"
+    },
+    {
+      "title": "Seus 90% caíram para zero. O que você faz com o restante?",
+      "type": "post",
+      "language": "pt-BR",
+      "topics": [
+        "IA",
+        "Produto"
+      ],
+      "url": "https://vbfelix.github.io/posts/0056-novo-profissional-na-era-da-ia/index.html",
+      "markdownUrl": "https://vbfelix.github.io/posts/0056-novo-profissional-na-era-da-ia/index.html.md",
+      "revision": "a28766b117cee702af80808d4a72edd3aacec3f4f630c7b4c1cb6a9f9a028374"
     },
     {
       "title": "UX com produtos físicos, o puro suco da estatística",

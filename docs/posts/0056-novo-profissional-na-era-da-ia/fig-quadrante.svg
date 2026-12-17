@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 300" width="640" height="300" font-family="Georgia, 'Times New Roman', serif" role="img" aria-labelledby="titulo desc">
+  <title id="titulo">O quadrante de conhecimentos</title>
+  <desc id="desc">Quatro conhecimentos em duas colunas. À esquerda, a bagagem, que viaja com você: produto e tecnologia, boa parte já ao alcance da IA. À direita, o endereço, que fica no lugar: negócio e estratégia, que a IA não tem e que mudam com a empresa e o projeto.</desc>
+  <style>
+    .titulo { font-size: 17px; font-weight: bold; fill: #2b2b2b; }
+    .cabeca { font-size: 14px; font-weight: bold; fill: #2b2b2b; }
+    .rotulo { font-size: 14px; fill: #2b2b2b; }
+    .rotulo-claro { font-size: 14px; fill: #ffffff; }
+    .nota { font-size: 12px; font-style: italic; fill: #6b6657; }
+  </style>
+  <rect x="10" y="10" width="620" height="280" fill="#ffffff" stroke="#d8d2c6"/>
+  <text class="titulo" x="320" y="42" text-anchor="middle">O quadrante de conhecimentos</text>
+  <text class="cabeca" x="170" y="82" text-anchor="middle">Bagagem: viaja com você</text>
+  <text class="cabeca" x="470" y="82" text-anchor="middle">Endereço: fica no lugar</text>
+  <rect x="40" y="100" width="260" height="56" fill="#f4f0e6" stroke="#b8b09e" stroke-dasharray="4 3"/>
+  <rect x="40" y="176" width="260" height="56" fill="#f4f0e6" stroke="#b8b09e" stroke-dasharray="4 3"/>
+  <rect x="340" y="100" width="260" height="56" fill="#3d5a80" stroke="#3d5a80"/>
+  <rect x="340" y="176" width="260" height="56" fill="#3d5a80" stroke="#3d5a80"/>
+  <text class="rotulo" x="170" y="133" text-anchor="middle">Produto</text>
+  <text class="rotulo" x="170" y="209" text-anchor="middle">Tecnologia</text>
+  <text class="rotulo-claro" x="470" y="133" text-anchor="middle">Negócio</text>
+  <text class="rotulo-claro" x="470" y="209" text-anchor="middle">Estratégia</text>
+  <text class="nota" x="170" y="262" text-anchor="middle">Boa parte já está ao alcance da IA</text>
+  <text class="nota" x="470" y="262" text-anchor="middle">A IA não tem; muda com a empresa e o projeto</text>
+</svg>
