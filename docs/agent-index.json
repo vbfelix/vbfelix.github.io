@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "sourceRevision": "3f565242a7e77688e6709e316f6b6620bbff6df70c5aa032827462573d78f279",
+  "sourceRevision": "b9897600d045de24186841b42ca479469db007abe2070cebc3e257225148f716",
   "items": [
     {
       "title": "An intro to: Chi-square Test",
@@ -621,7 +621,7 @@
       ],
       "url": "https://vbfelix.github.io/posts/0056-novo-profissional-na-era-da-ia/index.html",
       "markdownUrl": "https://vbfelix.github.io/posts/0056-novo-profissional-na-era-da-ia/index.html.md",
-      "revision": "a28766b117cee702af80808d4a72edd3aacec3f4f630c7b4c1cb6a9f9a028374"
+      "revision": "f0d62b94f23896b2ca36f0a47b1775a26b3a5a885f4cec32cf0829913e8242d0"
     },
     {
       "title": "UX com produtos físicos, o puro suco da estatística",

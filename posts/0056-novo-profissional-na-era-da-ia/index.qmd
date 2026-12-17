@@ -30,9 +30,13 @@ A IA é um executor brilhante no primeiro dia de trabalho, todos os dias. Ele fa
 
 ### Ninguém joga na Mega-Sena por causa da probabilidade
 
-A teoria tem um furo, e ele aparece quando se separa informação de decisão. A estatística é uma ferramenta de suporte à decisão, que traz estimativas, por exemplo, da chance de sucesso e de falha, e para aí. A Mega-Sena mostra isso melhor do que qualquer manual. A aposta simples custa R$ 6,00, a chance de acertar as seis dezenas é de uma em 50.063.860, e perder é praticamente certo. Mesmo assim, muita gente joga toda semana, porque o prêmio muda a vida de quem ganha e a perda é irrisória para quem perde. Tomar decisão vai para além de ter informação.
+A teoria tem um furo: ter o endereço não basta para decidir, e isso aparece quando se separa informação de decisão. A estatística é um bom exemplo do que a informação consegue fazer: ela traz números, organiza dados e chega a estimar a probabilidade de sucesso e de fracasso de uma escolha. Mas isso, por si só, não é um processo de decisão. É uma ferramenta de apoio.
 
-É aqui que entra o espírito de *founder*, o de quem funda e toca o próprio negócio, e ele entra sem romantismo: aqui não é papo de coach, o senso de dono se tornou necessário para o colaborador. O *founder* decide com a informação que tem, assume a parte que nenhuma planilha cobre e corrige o rumo quando o resultado chega. A IA não faz essa parte, porque não tem nada a perder e não responde pelo resultado. O novo profissional precisa fazê-lo.
+A Mega-Sena mostra a diferença melhor do que um manual. A aposta simples custa R$ 6,00, e a chance de acertar as seis dezenas é de uma em 50.063.860. Se você olha só para a probabilidade, jogar não faz sentido nenhum, porque a chance de ganhar é quase zero. Só que a decisão não pesa só a chance de acertar. Ela pesa também o que se ganha e o que se perde: são seis reais de perda contra um ganho que, se vier, muda a vida de quem joga. Eu não jogo, mas entendo quem joga, justamente porque a perda é baixa. Tomar decisão é muito mais complexo do que uma conta.
+
+E é aqui que entra o espírito de *founder*, o de quem funda e toca o próprio negócio. Ele traz apetite ao risco e responsabilidade: bater no peito e responder pelo sucesso daquilo de que você cuida. Isso deixou de ser papo de coach. Na minha leitura, com a IA absorvendo boa parte das execuções, as equipes tendem a ficar menores, cada pessoa assume mais frentes, e você passa a responder não mais pela tarefa nem pela sua área, mas pelo resultado como um todo.
+
+Existe aí um conflito grande. O empreendedor escolheu se expor e assumir o risco: se a empresa quebra, é ele quem responde pelos funcionários e pelas dívidas. Já o colaborador não carrega esse risco, e muita gente escolheu não empreender justamente por não ter, ou não querer ter, essas características. Agora, no papel de colaborador, essa pessoa está sendo obrigada a assumir parte do que o empreendedor assumiria, sem ter feito essa escolha.
 
 ### Quem não conhece o segmento precisa entender o motor
 
@@ -48,9 +52,13 @@ Quem tem muito endereço sai na frente, pelo menos em teoria. Mas o risco dele t
 
 "Mas a experiência de mercado é o que evita o erro de novato, e quem chega sem contexto vai decidir errado." A primeira parte é verdadeira: no terreno conhecido o contexto reduz erro, e eu não trocaria um profissional experiente por um novato para repetir o que já funciona. A segunda falha no momento em que estamos. Quando a IA muda o custo de construir, boa parte do terreno conhecido é o que está mudando, e o hábito de quem conhece demais passa a pesar contra a decisão nova. Com uma IA desenvolvendo sistemas, somos quase onipotentes para criar. Como entregar esse poder a quem não quer mudar e não quer mexer no que funciona há anos? A conta não fecha.
 
-### Ganhe endereço ou ganhe convicção
+### "Sempre foi assim" não é resposta
 
-Com os 10%, você decide, e o caminho para decidir melhor depende do lado do quadrante em que você está mais forte. Se falta endereço, o caminho é ganhá-lo e, até lá, ler o lugar pelo que ele tem de estrutural, com a abstração que a sua bagagem já carrega. Se sobra endereço, o caminho é a convicção: aceitar a aposta em que a perda é pequena e o ganho é grande, mesmo quando ela mexe no que funciona há anos. Com ou sem contexto do seu segmento, há espaço para você evoluir, e a IA executa o resto.
+Com os 10%, você decide, mas o caminho para decidir melhor não é simples, e ele depende do lado do quadrante em que você está mais forte.
+
+Se você tem as habilidades comportamentais e essas características de *founder*, mas falta endereço, o seu trabalho é ganhar contexto do negócio em que está. A ferramenta para isso é a abstração: fazer analogias, fazer as perguntas certas e entender como as coisas funcionam estruturalmente, em vez de aceitar que naquele mercado elas funcionam assim porque são assim. Quando você pergunta por que algo funciona e ouve "funciona porque sempre foi assim", essa resposta é INACEITÁVEL. É um pecado capital.
+
+Quando sobra endereço, o risco é outro, e a regra é a mesma: você também não pode aceitar o "sempre foi assim", inclusive quando é você quem o diz. O caminho é se desprender dos vícios e ganhar envergadura em áreas mais transversais. Pense em quem atua há mais de dez anos na operação de um setor específico. Essa pessoa conhece a operação como ninguém, mas talvez não saiba como o negócio gera dinheiro, onde estão os gargalos, como funciona o *go-to-market*, o caminho pelo qual o produto chega ao cliente e é vendido, e qual é a dor do cliente para além do operacional. São as habilidades que o empreendedor precisa ter, e são elas que essa pessoa precisa desenvolver. Mais do que convicção, ela precisa se desprender, não do contexto, mas dos paradigmas que carrega, e entender a essência das coisas junto com o contexto que já tem. É assim que ela enxerga onde estão os gargalos e, com a informação em mãos, toma decisões melhores. O resto, a IA executa.
 
 ### Referências
 
