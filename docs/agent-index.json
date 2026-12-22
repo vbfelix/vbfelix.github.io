@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "sourceRevision": "f2321ce3ddb1487e30fb5d778160fd5835fa2fb971de47415ee44d52c0aa80a7",
+  "sourceRevision": "7cc0ad860d4a0fcd6c8af8e309c63734c8910f5549f69046de2ccac6572e5d93",
   "items": [
     {
       "title": "An intro to: Chi-square Test",
@@ -633,6 +633,18 @@
       "url": "https://vbfelix.github.io/posts/0057-metodologia-de-evals/index.html",
       "markdownUrl": "https://vbfelix.github.io/posts/0057-metodologia-de-evals/index.html.md",
       "revision": "a4651224b562c2aaac8e6397faf2fcc3528ca07de4a63fa9ab8a2732513752b1"
+    },
+    {
+      "title": "Ser AI first não significa delegar tudo a ela",
+      "type": "post",
+      "language": "pt-BR",
+      "topics": [
+        "IA",
+        "Engenharia de dados"
+      ],
+      "url": "https://vbfelix.github.io/posts/0058-ai-first/index.html",
+      "markdownUrl": "https://vbfelix.github.io/posts/0058-ai-first/index.html.md",
+      "revision": "3d9e448264139fdd8b3c40afed73f21bb02a9dd45ea99fc91040d96c2a62c024"
     },
     {
       "title": "UX com produtos físicos, o puro suco da estatística",
