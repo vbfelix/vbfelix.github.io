@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "sourceRevision": "b7f166b290d30584b67b8b0d152d0a24bc6b3815dffdc6774e943e98841086ac",
+  "sourceRevision": "f2e0d14bfe682542ed688b4c7600014eb544bdfb6ab6a608cce05905d77fe4da",
   "items": [
     {
       "title": "An intro to: Chi-square Test",
@@ -655,7 +655,7 @@
       ],
       "url": "https://vbfelix.github.io/posts/0059-engenheiro-de-ia/index.html",
       "markdownUrl": "https://vbfelix.github.io/posts/0059-engenheiro-de-ia/index.html.md",
-      "revision": "ee55ff2bf80dd7b95b6ab3e8098061327c57a0f44813e81d329e491336ef488b"
+      "revision": "a91d8d36da182ee63549adcb43436afe296847545e9f94e8a99d468a0a5b6c6d"
     },
     {
       "title": "UX com produtos físicos, o puro suco da estatística",

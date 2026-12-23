@@ -2,7 +2,7 @@
   "repository": "https://github.com/vbfelix/ghost-writer.git",
   "branch": "main",
   "directory": "conteudo/blog",
-  "commit": "741e732b57d69980d4c91324404587430f84714a",
+  "commit": "d1f9ca2d0e99b5fefe33ccc784b866cbd12ebf6f",
   "files": {
     "2026-09-17_glossario-para-repositorios-de-agentes-de-ia.md": {
       "source": "b88802c73c5e8ae9258b9988bedcab911679f0896a627cbd3df562adac9cf612",
@@ -178,8 +178,8 @@
       "target": "posts/0058-ai-first/index.qmd"
     },
     "2026-12-22_engenheiro-de-ia.md": {
-      "source": "b71fe94a4ae7a26b0c61c78281f8ada6d84624be2c91ba472144006d48176a80",
-      "rendered": "ee55ff2bf80dd7b95b6ab3e8098061327c57a0f44813e81d329e491336ef488b",
+      "source": "9cefaed95b92783bc28461e62034e88d8f049a7b94cab1726cd3ef95a7225e33",
+      "rendered": "a91d8d36da182ee63549adcb43436afe296847545e9f94e8a99d468a0a5b6c6d",
       "target": "posts/0059-engenheiro-de-ia/index.qmd"
     }
   }

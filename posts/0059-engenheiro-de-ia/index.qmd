@@ -1,7 +1,7 @@
 ---
 title: "Se a IA já escreve o código, para que serve o engenheiro?"
 author: "Vinícius Félix"
-date: "2026-12-22"
+date: "2026-12-23"
 categories: [IA]
 lang: pt-BR
 ---
