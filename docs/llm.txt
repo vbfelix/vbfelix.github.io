@@ -80,6 +80,7 @@ As páginas institucionais estão em português; os artigos preservam seus idiom
 - [Seus 90% caíram para zero. O que você faz com o restante?](https://vbfelix.github.io/posts/0056-novo-profissional-na-era-da-ia/index.html.md): artigo em pt-BR, temas: IA, Produto.
 - [Antes de medir o agente, decida o que é acertar.](https://vbfelix.github.io/posts/0057-metodologia-de-evals/index.html.md): artigo em pt-BR, temas: IA.
 - [Ser AI first não significa delegar tudo a ela](https://vbfelix.github.io/posts/0058-ai-first/index.html.md): artigo em pt-BR, temas: IA, Engenharia de dados.
+- [Se a IA já escreve o código, para que serve o engenheiro?](https://vbfelix.github.io/posts/0059-engenheiro-de-ia/index.html.md): artigo em pt-BR, temas: IA.
 - [UX com produtos físicos, o puro suco da estatística](https://vbfelix.github.io/portfolio/0032-ux-produtos-fisicos/index.html.md): projeto em pt-BR, temas: statistics, UX, research.
 - [O que define o sucesso da IA, mas não estou falando de inteligência artificial](https://vbfelix.github.io/portfolio/0033-sucesso-ia-iatf/index.html.md): projeto em pt-BR, temas: statistics, agribusiness, research.
 - [Sombras e nuvens, o maior inimigo para se chegar no verdor de plantas](https://vbfelix.github.io/portfolio/0034-zonas-de-manejo-satelites/index.html.md): projeto em pt-BR, temas: statistics, agribusiness, research.

@@ -1,0 +1,754 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="pt-BR" xml:lang="pt-BR"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.5.57">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="author" content="Vinícius Félix">
+
+<title>Se a IA já escreve o código, para que serve o engenheiro? – Vinícius Félix</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
+<link href="../../images/favicon/chalk-scatter.svg" rel="icon" type="image/svg+xml">
+<script src="../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../site_libs/quarto-html/quarto.js"></script>
+<script src="../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-dark.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../site_libs/bootstrap/bootstrap.min.css" rel="stylesheet" id="quarto-bootstrap" data-mode="dark">
+<script id="quarto-search-options" type="application/json">{
+  "language": {
+    "search-no-results-text": "Nenhum resultado",
+    "search-matching-documents-text": "documentos correspondentes",
+    "search-copy-link-title": "Copiar link para a busca",
+    "search-hide-matches-text": "Esconder correspondências adicionais",
+    "search-more-match-text": "mais correspondência neste documento",
+    "search-more-matches-text": "mais correspondências neste documento",
+    "search-clear-button-title": "Limpar",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancelar",
+    "search-submit-button-title": "Enviar",
+    "search-label": "Procurar"
+  }
+}</script>
+
+
+<link rel="stylesheet" href="../../styles.css">
+<meta property="og:title" content="Se a IA já escreve o código, para que serve o engenheiro? – Vinícius Félix">
+<meta property="og:description" content="Estatístico e mestre em Bioestatística, com experiência em pesquisa, engenharia de dados e produto.">
+<meta property="og:site_name" content="Vinícius Félix">
+<!-- agent-metadata:start -->
+<link rel="canonical" href="https://vbfelix.github.io/posts/0059-engenheiro-de-ia/index.html">
+<meta name="description" content="Para que o código que a IA escreve seja confiável. Escrevo este blog com um sistema de agentes que eu mesmo montei, e a parte menos minha dele é o modelo, o mesmo que qualquer pessoa assina por uma mensalidade. Em volta dele há 22 *skills*, instruções salvas que o agente segue num padrão; sete agentes revisores com papéis que não se sobrepõem; *hooks* que recusam a edição de arquivo fora da regra; um portão de verificação antes de cada *commit*, o registro de uma versão no repositório; e uma base de conhecimento com cerca de 4.200 páginas, que o agente consulta antes de afirmar qualquer coisa. Este texto, por exemplo, só pôde ser escrito depois que eu aprovei um plano dele. **O modelo pesa, mas quem pega o erro que qualquer modelo comete é o sistema em volta dele: sem ele, um texto que inventa fonte, repete post antigo ou afirma o que ninguém conferiu passaria direto.**">
+<link rel="describedby" href="https://vbfelix.github.io/llms.txt" type="text/plain">
+<link rel="alternate" type="text/markdown" href="https://vbfelix.github.io/posts/0059-engenheiro-de-ia/index.html.md">
+<link rel="alternate" type="application/json" href="https://vbfelix.github.io/agent-index.json" title="Índice estruturado">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://vbfelix.github.io/#person","name":"Vinícius Félix","url":"https://vbfelix.github.io/","description":"Sou estatístico e mestre em Bioestatística. Essa formação me ensinou a separar evidência de convicção, perguntar o que mudaria minha opinião e respeitar os limites de uma resposta.","sameAs":["https://github.com/vbfelix","https://www.linkedin.com/in/vin%C3%ADcius-f%C3%A9lix-962010140/","http://lattes.cnpq.br/6820390470508877"],"alumniOf":[{"@type":"CollegeOrUniversity","name":"Universidade Estadual de Maringá"}]},{"@type":["Article","BlogPosting"],"@id":"https://vbfelix.github.io/posts/0059-engenheiro-de-ia/index.html#page","url":"https://vbfelix.github.io/posts/0059-engenheiro-de-ia/index.html","name":"Se a IA já escreve o código, para que serve o engenheiro?","inLanguage":"pt-BR","author":{"@id":"https://vbfelix.github.io/#person"},"mainEntityOfPage":"https://vbfelix.github.io/posts/0059-engenheiro-de-ia/index.html","articleSection":["IA"]}]}</script>
+<!-- agent-metadata:end -->
+</head>
+
+<body class="nav-fixed">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top quarto-banner">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../../index.html">
+    <span class="navbar-title">Vinícius Félix</span>
+    </a>
+  </div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Alternar de navegação" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../../index.html"> 
+<span class="menu-text">Sobre mim</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../portfolio.html"> 
+<span class="menu-text">Portfólio</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../writing.html"> 
+<span class="menu-text">Blog</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../header-certifications.html"> 
+<span class="menu-text">Certificações</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../header-publications.html"> 
+<span class="menu-text">Publicações</span></a>
+  </li>  
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-outros" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Outros</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-outros">    
+        <li>
+    <a class="dropdown-item" href="../../header-participations.html">
+ <span class="dropdown-text">Participações</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../header-courses.html">
+ <span class="dropdown-text">Cursos</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../header-awards.html">
+ <span class="dropdown-text">Prêmios</span></a>
+  </li>  
+    </ul>
+  </li>
+</ul>
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://github.com/vbfelix" rel="noopener" target="_blank"> <i class="bi bi-github" role="img" aria-label="GitHub">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://www.linkedin.com/in/vin%C3%ADcius-f%C3%A9lix-962010140/" rel="noopener" target="_blank"> <i class="bi bi-linkedin" role="img" aria-label="LinkedIn">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://stackoverflow.com/users/9696037/vin%c3%adcius-f%c3%a9lix" rel="noopener" target="_blank"> <i class="bi bi-stack-overflow" role="img" aria-label="Stack Overflow">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://vbfelix.github.io/relper" rel="noopener" target="_blank"> <i class="bi bi-box-seam" role="img" aria-label="relper, pacote R">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<header id="title-block-header" class="quarto-title-block default page-columns page-full">
+  <div class="quarto-title-banner page-columns page-full">
+    <div class="quarto-title column-body">
+      <nav class="site-breadcrumbs" aria-label="Navegação estrutural"><ol><li><a href="../../index.html">Início</a></li><li><a href="../../writing.html">Blog</a></li><li aria-current="page">Se a IA já escreve o código, para que serve o engenheiro?</li></ol></nav>
+      <h1 class="title">Se a IA já escreve o código, para que serve o engenheiro?</h1>
+                                <div class="quarto-categories">
+                <div class="quarto-category">IA</div>
+              </div>
+                  </div>
+  </div>
+
+  
+  <div class="quarto-title-meta">
+
+      <div>
+      <div class="quarto-title-meta-heading">Autor</div>
+      <div class="quarto-title-meta-contents">
+               <p>Vinícius Félix </p>
+            </div>
+    </div>
+      
+      <div>
+      <div class="quarto-title-meta-heading">Data de Publicação</div>
+      <div class="quarto-title-meta-contents">
+        <p class="date">22 de dezembro de 2026</p>
+      </div>
+    </div>
+    
+      
+    </div>
+    
+
+  </header><div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Nesta página</h2>
+   
+  <ul>
+  <li><a href="#o-código-ficou-barato.-a-confiança-não" id="toc-o-código-ficou-barato.-a-confiança-não" class="nav-link active" data-scroll-target="#o-código-ficou-barato.-a-confiança-não">O código ficou barato. A confiança, não</a></li>
+  <li><a href="#mais-um-nome-bonito-do-linkedin" id="toc-mais-um-nome-bonito-do-linkedin" class="nav-link" data-scroll-target="#mais-um-nome-bonito-do-linkedin">Mais um nome bonito do LinkedIn?</a></li>
+  <li><a href="#rápido-confiante-e-às-vezes-errado" id="toc-rápido-confiante-e-às-vezes-errado" class="nav-link" data-scroll-target="#rápido-confiante-e-às-vezes-errado">Rápido, confiante e às vezes errado</a></li>
+  <li><a href="#o-modelo-vem-pronto.-o-resto-é-com-você" id="toc-o-modelo-vem-pronto.-o-resto-é-com-você" class="nav-link" data-scroll-target="#o-modelo-vem-pronto.-o-resto-é-com-você">O modelo vem pronto. O resto é com você</a></li>
+  <li><a href="#cinco-anos-de-experiência-numa-coisa-de-três" id="toc-cinco-anos-de-experiência-numa-coisa-de-três" class="nav-link" data-scroll-target="#cinco-anos-de-experiência-numa-coisa-de-três">Cinco anos de experiência numa coisa de três</a></li>
+  <li><a href="#pare-de-digitar-comece-a-merecer-confiança" id="toc-pare-de-digitar-comece-a-merecer-confiança" class="nav-link" data-scroll-target="#pare-de-digitar-comece-a-merecer-confiança">Pare de digitar, comece a merecer confiança</a></li>
+  <li><a href="#referências" id="toc-referências" class="nav-link" data-scroll-target="#referências">Referências</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content quarto-banner-title-block" id="quarto-document-content">
+<a class="skip-link" href="#quarto-document-content">Pular para o conteúdo</a>
+<script>
+// Quarto places this include inside <main>; the link only helps as the first stop in tab order.
+document.body.prepend(document.currentScript.previousElementSibling);
+</script>
+
+
+
+
+
+<section id="o-código-ficou-barato.-a-confiança-não" class="level3">
+<h3 class="anchored" data-anchor-id="o-código-ficou-barato.-a-confiança-não">O código ficou barato. A confiança, não</h3>
+<p>Para que o código que a IA escreve seja confiável. Escrevo este blog com um sistema de agentes que eu mesmo montei, e a parte menos minha dele é o modelo, o mesmo que qualquer pessoa assina por uma mensalidade. Em volta dele há 22 <em>skills</em>, instruções salvas que o agente segue num padrão; sete agentes revisores com papéis que não se sobrepõem; <em>hooks</em> que recusam a edição de arquivo fora da regra; um portão de verificação antes de cada <em>commit</em>, o registro de uma versão no repositório; e uma base de conhecimento com cerca de 4.200 páginas, que o agente consulta antes de afirmar qualquer coisa. Este texto, por exemplo, só pôde ser escrito depois que eu aprovei um plano dele. <strong>O modelo pesa, mas quem pega o erro que qualquer modelo comete é o sistema em volta dele: sem ele, um texto que inventa fonte, repete post antigo ou afirma o que ninguém conferiu passaria direto.</strong></p>
+<p>A execução já mudou de dono, e eu escrevi sobre isso nos últimos meses. Em <a href="https://vbfelix.github.io/posts/0053-gestor-e-high-ic-na-era-da-ia/">O que o gestor que eu sou traria ao meu eu executor?</a>, falei da escolha que sobra quando a IA executa; em <a href="https://vbfelix.github.io/posts/0056-novo-profissional-na-era-da-ia/">Seus 90% caíram para zero</a>, da experiência de ofício que perdeu valor; e em <a href="https://vbfelix.github.io/posts/0058-ai-first/">Ser AI first não significa delegar tudo a ela</a>, de começar pela IA sem entregar a ela a responsabilidade. Os três textos falam de quem usa a IA. Este fala de quem constrói o lugar em que ela trabalha.</p>
+<p>E o desenvolvedor, morreu? Na minha visão, não: ele mudou de papel. Se eu vou delegar à IA e confiar no que ela entrega, alguém precisa construir em volta dela um ecossistema que a torne confiável, por mais tecnologia que os provedores lancem a cada mês. Essa pessoa é o engenheiro de IA, e o trabalho dele é mais engenharia, não menos.</p>
+</section>
+<section id="mais-um-nome-bonito-do-linkedin" class="level3">
+<h3 class="anchored" data-anchor-id="mais-um-nome-bonito-do-linkedin">Mais um nome bonito do LinkedIn?</h3>
+<p>Duas frases circulam sobre esse profissional, e elas parecem opostas. “A IA vai substituir o programador” é a primeira. “Engenheiro de IA é só um nome novo para quem escreve <em>prompt</em>” é a segunda. As duas supõem a mesma coisa, que o trabalho técnico era digitar código: a primeira conclui que, se a máquina digita, o trabalho acabou; a segunda, que o cargo novo é raso, porque digitar um pedido em linguagem natural é mais fácil do que digitar código.</p>
+<p>O nome tem história. Em junho de 2023, um texto de uma newsletter de engenharia propôs o engenheiro de IA como uma nova subdisciplina da engenharia de <em>software</em>, como antes tinham surgido o engenheiro de confiabilidade (SRE), o DevOps e o engenheiro de dados. A linha que separava o engenheiro de IA do engenheiro de <em>machine learning</em> era a API, ainda que a linha fosse tênue: quem treina modelos é pesquisador ou engenheiro de <em>machine learning</em>; quem constrói produto sobre modelos prontos, chamando-os por API, é engenheiro de IA. O mesmo texto previu que esse seria o cargo de engenharia mais demandado da década, e já recusava a ideia de que o papel fosse só <em>prompt</em>.</p>
+<p>De 2023 para cá, o objeto do trabalho mudou. O engenheiro de IA daquele texto construía uma aplicação em volta de um modelo; o de 2026 constrói o ambiente em que agentes escrevem, revisam e entregam trabalho. Os engenheiros de IA de uma empresa de <em>software</em> pararam de escrever código, atribuem trabalho aos agentes, esperam, revisam, sugerem melhorias e respondem pela qualidade, e a responsabilidade não passa para o agente que fez o primeiro rascunho.</p>
+</section>
+<section id="rápido-confiante-e-às-vezes-errado" class="level3">
+<h3 class="anchored" data-anchor-id="rápido-confiante-e-às-vezes-errado">Rápido, confiante e às vezes errado</h3>
+<p>Confiar na IA vira um problema de engenharia por quatro restrições que nenhum lançamento de modelo resolve sozinho:</p>
+<ul>
+<li>o modelo não sabe nada do seu sistema além do que você entrega a ele;</li>
+<li>a saída varia de uma execução para outra, e o teste que espera sempre a mesma resposta não serve, como contei em <a href="https://vbfelix.github.io/posts/0057-metodologia-de-evals/">Antes de medir o agente, decida o que é acertar</a>;</li>
+<li>o agente entrega trabalho errado com a mesma confiança do certo;</li>
+<li>o que funciona muda a cada lançamento, então não há senioridade acumulada para copiar.</li>
+</ul>
+<p>Pense numa cozinha profissional com um cozinheiro excelente que chega todo dia sem lembrar de nada do dia anterior. Ele cozinha bem qualquer prato que você pedir, mas não sabe o cardápio da casa, não sabe que a mesa 4 tem alergia a camarão e não prova o prato antes de mandar para o salão. O trabalho do engenheiro de IA é a <em>mise en place</em> e a prova: deixar a bancada pronta antes de ele chegar, com a receita certa e os ingredientes separados, e provar o prato antes que ele saia da cozinha.</p>
+</section>
+<section id="o-modelo-vem-pronto.-o-resto-é-com-você" class="level3">
+<h3 class="anchored" data-anchor-id="o-modelo-vem-pronto.-o-resto-é-com-você">O modelo vem pronto. O resto é com você</h3>
+<p>São seis as habilidades que eu espero desse profissional, e cada uma resolve uma parte do problema da confiança. As cinco primeiras estão na ordem em que aparecem numa tarefa, do pedido à prova, e a sexta sustenta as outras.</p>
+<section id="antes-do-código-o-porquê" class="level4">
+<h4 class="anchored" data-anchor-id="antes-do-código-o-porquê">Antes do código, o porquê</h4>
+<p><em>Spec-driven development</em>, o desenvolvimento guiado por especificação, é definir o que se quer construir e por quê, e só então transformar essa especificação em plano, tarefas e código. O agente que recebe um pedido vago preenche a lacuna com o que é provável, e o provável raramente é o que você queria. No sistema com que escrevo, a especificação é o plano, com tese, recorte, público e o que o texto não pode afirmar. O risco que eu vejo é a especificação crescer até virar burocracia, escrita para compensar o agente que não tem contexto. Por isso ela anda junto com a próxima habilidade.</p>
+</section>
+<section id="contexto-demais-também-atrapalha" class="level4">
+<h4 class="anchored" data-anchor-id="contexto-demais-também-atrapalha">Contexto demais também atrapalha</h4>
+<p><em>Context engineering</em>, a engenharia de contexto, é escolher o que o agente recebe a cada passo: instruções do projeto, <em>skills</em>, memória, ferramentas e referências. A <em>context window</em>, o espaço que o modelo lê de uma vez, é finita, e cada coisa a mais compete com o que importa; a recomendação de quem faz os modelos é procurar o menor conjunto de informação que maximize a chance do resultado certo.</p>
+<p>A minha base de conhecimento é consultada em três níveis, do mais barato ao mais caro: primeiro a busca devolve o trecho, depois o resumo da página, e só então a seção inteira. Escrevi sobre esse lado em <a href="https://vbfelix.github.io/posts/0032-glossario-para-repositorios-de-agentes-de-ia/">Seu agente talvez não precise de mais um prompt</a> e em <a href="https://vbfelix.github.io/posts/0047-llm-wiki/">Como criar um segundo cérebro</a>.</p>
+</section>
+<section id="a-regra-que-o-agente-não-consegue-ignorar" class="level4">
+<h4 class="anchored" data-anchor-id="a-regra-que-o-agente-não-consegue-ignorar">A regra que o agente não consegue ignorar</h4>
+<p><em>Harness engineering</em> é construir tudo o que não é o modelo: o laço de execução, as ferramentas, os limites que o agente não pode ultrapassar e o que acontece quando algo dá errado. A fórmula mais curta é “agente é modelo mais <em>harness</em>”. A palavra é a do arreio do cavalo, e já a usei como lição de gestão no <a href="https://vbfelix.github.io/posts/0053-gestor-e-high-ic-na-era-da-ia/">post sobre o gestor e o executor</a>: não culpe o cavalo, melhore o <em>harness</em>.</p>
+<p>No meu sistema, um <em>hook</em> impede o agente de editar um arquivo que é gerado por <em>script</em>, porque a edição seria apagada na próxima geração e ninguém perceberia. O agente não decide se respeita a regra: o <em>harness</em> não deixa.</p>
+</section>
+<section id="mais-agentes-conta-maior" class="level4">
+<h4 class="anchored" data-anchor-id="mais-agentes-conta-maior">Mais agentes, conta maior</h4>
+<p><em>Agent orchestration</em>, a orquestração de agentes, é decidir quando dividir o trabalho entre vários agentes, com papéis separados, e como eles passam informação de um para o outro. Dividir tem custo: no relato de 2025 de um fabricante de modelos, um agente gasta cerca de quatro vezes os <em>tokens</em>, os pedaços de texto pelos quais o uso do modelo é cobrado, de uma conversa comum, e um sistema com vários agentes, cerca de quinze vezes. Por isso o arranjo só compensa quando o valor da tarefa paga a conta, como discuti em <a href="https://vbfelix.github.io/posts/0041-agent-swarm/">Agent swarm: mais agentes fazem melhor que um?</a>. Num blog, quatro dos meus revisores leem cada texto, em rodadas de no máximo dois, e cada um lê uma coisa só: um lê a voz, outro confere as fontes, outro ataca o argumento, e outro lê o texto sem nenhum contexto para dizer se ele se explica sozinho.</p>
+</section>
+<section id="cem-por-cento-numa-prova-fácil" class="level4">
+<h4 class="anchored" data-anchor-id="cem-por-cento-numa-prova-fácil">Cem por cento numa prova fácil</h4>
+<p>Verificação confere se o sistema faz o que a especificação diz; validação confere se ele resolve o problema certo.</p>
+<p>Com agentes, as duas mudam de lugar, porque quase ninguém consegue ler cada linha que eles escrevem, e a resposta é trocar a leitura por evidência executável: testes que rodam para o que é determinístico e <em>evals</em>, as avaliações que dão nota à resposta, para o que não é.</p>
+<p>Um <em>eval</em> é um conjunto de casos que roda várias vezes contra o agente, com o critério de acerto definido antes, e devolve uma porcentagem de acerto em vez de um passou ou falhou. A própria prova também precisa ser verificada.</p>
+<p>No primeiro <em>eval</em> que montei, para um agente que transforma perguntas em <em>SQL</em>, os quatro modelos que testei tiraram 100%, porque as perguntas eram fáceis demais; quando entraram perguntas complexas, o modelo menor acertou só 9% delas. Quem desenha o <em>eval</em> decide o que conta como acerto, e uma prova que não reprova ninguém não diz nada sobre o agente.</p>
+<p>Do meu lado, o portão roda antes de cada <em>commit</em>, e os revisores não editam arquivo nenhum: apontam, e eu decido.</p>
+</section>
+<section id="a-velharia-que-decide-a-segunda-mudança" class="level4">
+<h4 class="anchored" data-anchor-id="a-velharia-que-decide-a-segunda-mudança">A velharia que decide a segunda mudança</h4>
+<p>Arquitetura de <em>software</em> fecha a lista e é a mais antiga das seis, e as outras cinco dependem dela, porque todas são decisões sobre um componente novo, que não é determinístico. Acoplamento, fronteira entre partes, contrato entre elas e custo de cada decisão continuam dizendo se o sistema aguenta a segunda mudança. O agente escreve um serviço inteiro numa tarde, e é justamente por isso que a decisão de onde ele começa e termina pesa mais do que antes.</p>
+<p>Nenhuma das seis é escrever <em>prompt</em>. Especificação para agente, contexto, <em>harness</em> e orquestração são novas o bastante para que ninguém tenha muitos anos nelas, e a verificação é antiga, mas mudou de forma quando o código deixou de ser lido linha a linha.</p>
+</section>
+</section>
+<section id="cinco-anos-de-experiência-numa-coisa-de-três" class="level3">
+<h3 class="anchored" data-anchor-id="cinco-anos-de-experiência-numa-coisa-de-três">Cinco anos de experiência numa coisa de três</h3>
+<p>“Os provedores estão embutindo tudo isso no produto. O próximo modelo lê o contexto sozinho, o agente já vem com <em>harness</em>, com subagentes e com testes, e daqui a um ano esse engenheiro vira <em>commodity</em> também.”</p>
+<p>A parte verdadeira da objeção é grande: muito do que hoje é artesanal vai virar recurso de prateleira, e boa parte já virou. Onde a objeção falha é no que o provedor não tem como entregar. Ele entrega o <em>harness</em> genérico, mas não o contexto da sua empresa, a especificação do seu produto nem o critério do que é certo no seu domínio. Quem decide o que o agente precisa saber, o que ele pode fazer e como provar que acertou continua sendo quem conhece o sistema, e uma ferramenta melhor torna essa pessoa mais produtiva.</p>
+<p>O mesmo raciocínio responde à pergunta sobre quem pode virar esse profissional. Arquitetura e verificação já eram o ofício de quem vem de área técnica, do desenvolvedor ao engenheiro de dados. No resto, quase todos começam perto do zero, porque ninguém tem cinco anos de experiência numa disciplina, a engenharia de IA, que tem pouco mais de três. É ruim para quem mede senioridade pelo calendário, como discuti em <a href="https://vbfelix.github.io/posts/0046-senioridade/">Tempo de casa não é senioridade</a>, e bom para quem aprende rápido. Já se exige muito desse profissional, e acredito que muita gente que vem de área técnica pode chegar lá.</p>
+</section>
+<section id="pare-de-digitar-comece-a-merecer-confiança" class="level3">
+<h3 class="anchored" data-anchor-id="pare-de-digitar-comece-a-merecer-confiança">Pare de digitar, comece a merecer confiança</h3>
+<p>A IA já escreve o código, e o engenheiro serve para que esse código mereça confiança. Hoje você consegue confiar de olhos fechados na IA que usa? Se não, provavelmente a falha está no ecossistema em torno dela.</p>
+</section>
+<section id="referências" class="level3">
+<h3 class="anchored" data-anchor-id="referências">Referências</h3>
+<ul>
+<li>Bonefeste, A. (2026). What AI engineers do in the age of agentic code. <em>Amplitude Blog</em>, 1 out. 2026. <a href="https://amplitude.com/blog/what-ai-engineers-do">amplitude.com</a>;</li>
+<li>Hadfield, J., Zhang, B., Lien, K., Scholz, F., Fox, J. e Ford, D. (2025). How we built our multi-agent research system. <em>Anthropic Engineering</em>, 13 jun. 2025. <a href="https://www.anthropic.com/engineering/multi-agent-research-system">anthropic.com</a>;</li>
+<li>Rajasekaran, P., Dixon, E., Ryan, C. e Hadfield, J. (2025). Effective context engineering for AI agents. <em>Anthropic Engineering</em>, 29 set. 2025. <a href="https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents">anthropic.com</a>;</li>
+<li>Trivedy, V. (2026). The Anatomy of an Agent Harness. <em>LangChain Blog</em>, 10 mar. 2026. <a href="https://www.langchain.com/blog/the-anatomy-of-an-agent-harness">langchain.com</a>;</li>
+<li>Wang, S. (2023). The Rise of the AI Engineer. <em>Latent Space</em>, 30 jun. 2023. <a href="https://latent.space/p/ai-engineer">latent.space</a>.</li>
+</ul>
+
+
+<nav class="article-end" aria-label="Continuar lendo"><p class="post-tags"><a class="post-tag" href="../../writing.html?tema=IA">#IA</a></p><a class="utility-link" href="../../writing.html">← Todos os textos</a></nav>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+window.document.addEventListener("DOMContentLoaded", function (event) {
+  const toggleBodyColorMode = (bsSheetEl) => {
+    const mode = bsSheetEl.getAttribute("data-mode");
+    const bodyEl = window.document.querySelector("body");
+    if (mode === "dark") {
+      bodyEl.classList.add("quarto-dark");
+      bodyEl.classList.remove("quarto-light");
+    } else {
+      bodyEl.classList.add("quarto-light");
+      bodyEl.classList.remove("quarto-dark");
+    }
+  }
+  const toggleBodyColorPrimary = () => {
+    const bsSheetEl = window.document.querySelector("link#quarto-bootstrap");
+    if (bsSheetEl) {
+      toggleBodyColorMode(bsSheetEl);
+    }
+  }
+  toggleBodyColorPrimary();  
+  const icon = "";
+  const anchorJS = new window.AnchorJS();
+  anchorJS.options = {
+    placement: 'right',
+    icon: icon
+  };
+  anchorJS.add('.anchored');
+  const isCodeAnnotation = (el) => {
+    for (const clz of el.classList) {
+      if (clz.startsWith('code-annotation-')) {                     
+        return true;
+      }
+    }
+    return false;
+  }
+  const onCopySuccess = function(e) {
+    // button target
+    const button = e.trigger;
+    // don't keep focus
+    button.blur();
+    // flash "checked"
+    button.classList.add('code-copy-button-checked');
+    var currentTitle = button.getAttribute("title");
+    button.setAttribute("title", "Copiada");
+    let tooltip;
+    if (window.bootstrap) {
+      button.setAttribute("data-bs-toggle", "tooltip");
+      button.setAttribute("data-bs-placement", "left");
+      button.setAttribute("data-bs-title", "Copiada");
+      tooltip = new bootstrap.Tooltip(button, 
+        { trigger: "manual", 
+          customClass: "code-copy-button-tooltip",
+          offset: [0, -8]});
+      tooltip.show();    
+    }
+    setTimeout(function() {
+      if (tooltip) {
+        tooltip.hide();
+        button.removeAttribute("data-bs-title");
+        button.removeAttribute("data-bs-toggle");
+        button.removeAttribute("data-bs-placement");
+      }
+      button.setAttribute("title", currentTitle);
+      button.classList.remove('code-copy-button-checked');
+    }, 1000);
+    // clear code selection
+    e.clearSelection();
+  }
+  const getTextToCopy = function(trigger) {
+      const codeEl = trigger.previousElementSibling.cloneNode(true);
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+  }
+  const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+    text: getTextToCopy
+  });
+  clipboard.on('success', onCopySuccess);
+  if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+    // For code content inside modals, clipBoardJS needs to be initialized with a container option
+    // TODO: Check when it could be a function (https://github.com/zenorocha/clipboard.js/issues/860)
+    const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+      text: getTextToCopy,
+      container: window.document.getElementById('quarto-embedded-source-code-modal')
+    });
+    clipboardModal.on('success', onCopySuccess);
+  }
+    var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+    var mailtoRegex = new RegExp(/^mailto:/);
+      var filterRegex = new RegExp("https:\/\/vbfelix\.github\.io");
+    var isInternal = (href) => {
+        return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+    }
+    // Inspect non-navigation links and adorn them if external
+ 	var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+    for (var i=0; i<links.length; i++) {
+      const link = links[i];
+      if (!isInternal(link.href)) {
+        // undo the damage that might have been done by quarto-nav.js in the case of
+        // links that we want to consider external
+        if (link.dataset.originalHref !== undefined) {
+          link.href = link.dataset.originalHref;
+        }
+      }
+    }
+  function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+    const config = {
+      allowHTML: true,
+      maxWidth: 500,
+      delay: 100,
+      arrow: false,
+      appendTo: function(el) {
+          return el.parentElement;
+      },
+      interactive: true,
+      interactiveBorder: 10,
+      theme: 'quarto',
+      placement: 'bottom-start',
+    };
+    if (contentFn) {
+      config.content = contentFn;
+    }
+    if (onTriggerFn) {
+      config.onTrigger = onTriggerFn;
+    }
+    if (onUntriggerFn) {
+      config.onUntrigger = onUntriggerFn;
+    }
+    window.tippy(el, config); 
+  }
+  const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+  for (var i=0; i<noterefs.length; i++) {
+    const ref = noterefs[i];
+    tippyHover(ref, function() {
+      // use id or data attribute instead here
+      let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+      try { href = new URL(href).hash; } catch {}
+      const id = href.replace(/^#\/?/, "");
+      const note = window.document.getElementById(id);
+      if (note) {
+        return note.innerHTML;
+      } else {
+        return "";
+      }
+    });
+  }
+  const xrefs = window.document.querySelectorAll('a.quarto-xref');
+  const processXRef = (id, note) => {
+    // Strip column container classes
+    const stripColumnClz = (el) => {
+      el.classList.remove("page-full", "page-columns");
+      if (el.children) {
+        for (const child of el.children) {
+          stripColumnClz(child);
+        }
+      }
+    }
+    stripColumnClz(note)
+    if (id === null || id.startsWith('sec-')) {
+      // Special case sections, only their first couple elements
+      const container = document.createElement("div");
+      if (note.children && note.children.length > 2) {
+        container.appendChild(note.children[0].cloneNode(true));
+        for (let i = 1; i < note.children.length; i++) {
+          const child = note.children[i];
+          if (child.tagName === "P" && child.innerText === "") {
+            continue;
+          } else {
+            container.appendChild(child.cloneNode(true));
+            break;
+          }
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(container);
+        }
+        return container.innerHTML
+      } else {
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        return note.innerHTML;
+      }
+    } else {
+      // Remove any anchor links if they are present
+      const anchorLink = note.querySelector('a.anchorjs-link');
+      if (anchorLink) {
+        anchorLink.remove();
+      }
+      if (window.Quarto?.typesetMath) {
+        window.Quarto.typesetMath(note);
+      }
+      // TODO in 1.5, we should make sure this works without a callout special case
+      if (note.classList.contains("callout")) {
+        return note.outerHTML;
+      } else {
+        return note.innerHTML;
+      }
+    }
+  }
+  for (var i=0; i<xrefs.length; i++) {
+    const xref = xrefs[i];
+    tippyHover(xref, undefined, function(instance) {
+      instance.disable();
+      let url = xref.getAttribute('href');
+      let hash = undefined; 
+      if (url.startsWith('#')) {
+        hash = url;
+      } else {
+        try { hash = new URL(url).hash; } catch {}
+      }
+      if (hash) {
+        const id = hash.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note !== null) {
+          try {
+            const html = processXRef(id, note.cloneNode(true));
+            instance.setContent(html);
+          } finally {
+            instance.enable();
+            instance.show();
+          }
+        } else {
+          // See if we can fetch this
+          fetch(url.split('#')[0])
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.getElementById(id);
+            if (note !== null) {
+              const html = processXRef(id, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      } else {
+        // See if we can fetch a full url (with no hash to target)
+        // This is a special case and we should probably do some content thinning / targeting
+        fetch(url)
+        .then(res => res.text())
+        .then(html => {
+          const parser = new DOMParser();
+          const htmlDoc = parser.parseFromString(html, "text/html");
+          const note = htmlDoc.querySelector('main.content');
+          if (note !== null) {
+            // This should only happen for chapter cross references
+            // (since there is no id in the URL)
+            // remove the first header
+            if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+              note.children[0].remove();
+            }
+            const html = processXRef(null, note);
+            instance.setContent(html);
+          } 
+        }).finally(() => {
+          instance.enable();
+          instance.show();
+        });
+      }
+    }, function(instance) {
+    });
+  }
+      let selectedAnnoteEl;
+      const selectorForAnnotation = ( cell, annotation) => {
+        let cellAttr = 'data-code-cell="' + cell + '"';
+        let lineAttr = 'data-code-annotation="' +  annotation + '"';
+        const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+        return selector;
+      }
+      const selectCodeLines = (annoteEl) => {
+        const doc = window.document;
+        const targetCell = annoteEl.getAttribute("data-target-cell");
+        const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+        const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+        const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+        const lineIds = lines.map((line) => {
+          return targetCell + "-" + line;
+        })
+        let top = null;
+        let height = null;
+        let parent = null;
+        if (lineIds.length > 0) {
+            //compute the position of the single el (top and bottom and make a div)
+            const el = window.document.getElementById(lineIds[0]);
+            top = el.offsetTop;
+            height = el.offsetHeight;
+            parent = el.parentElement.parentElement;
+          if (lineIds.length > 1) {
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+            height = bottom - top;
+          }
+          if (top !== null && height !== null && parent !== null) {
+            // cook up a div (if necessary) and position it 
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            div.style.top = top - 2 + "px";
+            div.style.height = height + 4 + "px";
+            div.style.left = 0;
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            gutterDiv.style.top = top - 2 + "px";
+            gutterDiv.style.height = height + 4 + "px";
+          }
+          selectedAnnoteEl = annoteEl;
+        }
+      };
+      const unselectCodeLines = () => {
+        const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+        elementsIds.forEach((elId) => {
+          const div = window.document.getElementById(elId);
+          if (div) {
+            div.remove();
+          }
+        });
+        selectedAnnoteEl = undefined;
+      };
+        // Handle positioning of the toggle
+    window.addEventListener(
+      "resize",
+      throttle(() => {
+        elRect = undefined;
+        if (selectedAnnoteEl) {
+          selectCodeLines(selectedAnnoteEl);
+        }
+      }, 10)
+    );
+    function throttle(fn, ms) {
+    let throttle = false;
+    let timer;
+      return (...args) => {
+        if(!throttle) { // first call gets through
+            fn.apply(this, args);
+            throttle = true;
+        } else { // all the others get throttled
+            if(timer) clearTimeout(timer); // cancel #2
+            timer = setTimeout(() => {
+              fn.apply(this, args);
+              timer = throttle = false;
+            }, ms);
+        }
+      };
+    }
+      // Attach click handler to the DT
+      const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+      for (const annoteDlNode of annoteDls) {
+        annoteDlNode.addEventListener('click', (event) => {
+          const clickedEl = event.target;
+          if (clickedEl !== selectedAnnoteEl) {
+            unselectCodeLines();
+            const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+            if (activeEl) {
+              activeEl.classList.remove('code-annotation-active');
+            }
+            selectCodeLines(clickedEl);
+            clickedEl.classList.add('code-annotation-active');
+          } else {
+            // Unselect the line
+            unselectCodeLines();
+            clickedEl.classList.remove('code-annotation-active');
+          }
+        });
+      }
+  const findCites = (el) => {
+    const parentEl = el.parentElement;
+    if (parentEl) {
+      const cites = parentEl.dataset.cites;
+      if (cites) {
+        return {
+          el,
+          cites: cites.split(' ')
+        };
+      } else {
+        return findCites(el.parentElement)
+      }
+    } else {
+      return undefined;
+    }
+  };
+  var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+  for (var i=0; i<bibliorefs.length; i++) {
+    const ref = bibliorefs[i];
+    const citeInfo = findCites(ref);
+    if (citeInfo) {
+      tippyHover(citeInfo.el, function() {
+        var popup = window.document.createElement('div');
+        citeInfo.cites.forEach(function(cite) {
+          var citeDiv = window.document.createElement('div');
+          citeDiv.classList.add('hanging-indent');
+          citeDiv.classList.add('csl-entry');
+          var biblioDiv = window.document.getElementById('ref-' + cite);
+          if (biblioDiv) {
+            citeDiv.innerHTML = biblioDiv.innerHTML;
+          }
+          popup.appendChild(citeDiv);
+        });
+        return popup.innerHTML;
+      });
+    }
+  }
+});
+</script>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>© Vinícius Félix · <a href="https://quarto.org/">Quarto</a> · <a href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a></p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    </div>
+    <div class="nav-footer-right">
+      <ul class="footer-items list-unstyled">
+    <li class="nav-item">
+    <a class="nav-link" href="../../agents.html">
+<p>Para agentes</p>
+</a>
+  </li>  
+    <li class="nav-item">
+    <a class="nav-link" href="../../curriculo.md">
+<p>Currículo (Markdown)</p>
+</a>
+  </li>  
+    <li class="nav-item">
+    <a class="nav-link" href="../../curriculo.json">
+<p>Currículo (JSON)</p>
+</a>
+  </li>  
+</ul>
+    </div>
+  </div>
+</footer>
+
+
+
+
+</body></html>

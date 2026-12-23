@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "sourceRevision": "7cc0ad860d4a0fcd6c8af8e309c63734c8910f5549f69046de2ccac6572e5d93",
+  "sourceRevision": "b7f166b290d30584b67b8b0d152d0a24bc6b3815dffdc6774e943e98841086ac",
   "items": [
     {
       "title": "An intro to: Chi-square Test",
@@ -645,6 +645,17 @@
       "url": "https://vbfelix.github.io/posts/0058-ai-first/index.html",
       "markdownUrl": "https://vbfelix.github.io/posts/0058-ai-first/index.html.md",
       "revision": "3d9e448264139fdd8b3c40afed73f21bb02a9dd45ea99fc91040d96c2a62c024"
+    },
+    {
+      "title": "Se a IA já escreve o código, para que serve o engenheiro?",
+      "type": "post",
+      "language": "pt-BR",
+      "topics": [
+        "IA"
+      ],
+      "url": "https://vbfelix.github.io/posts/0059-engenheiro-de-ia/index.html",
+      "markdownUrl": "https://vbfelix.github.io/posts/0059-engenheiro-de-ia/index.html.md",
+      "revision": "ee55ff2bf80dd7b95b6ab3e8098061327c57a0f44813e81d329e491336ef488b"
     },
     {
       "title": "UX com produtos físicos, o puro suco da estatística",
